@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pendaftaran Mahasiswa Baru</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2430;--mut:#667085;--bd:#d5dbe5;--pr:#2459d6;--ok:#16794a;--wr:#a15c00;--no:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--card:#1a212c;--tx:#e8edf5;--mut:#98a2b3;--bd:#2f3a4a;--pr:#6e9bff;--ok:#4cc38a;--wr:#f0b04a;--no:#ff7b6e}}
+:root[data-theme="dark"]{--bg:#10141b;--card:#1a212c;--tx:#e8edf5;--mut:#98a2b3;--bd:#2f3a4a;--pr:#6e9bff;--ok:#4cc38a;--wr:#f0b04a;--no:#ff7b6e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 14px}
+h2{font-size:16px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px}
+.radios{display:flex;gap:20px;padding:9px 0}
+.radios label{display:flex;align-items:center;gap:6px;color:var(--tx);font-size:14px;margin:0}
+.hint{font-size:12px;color:var(--mut);margin-top:3px}
+.sec{margin:18px 0 10px;font-weight:600;font-size:14px}
+.btns{display:flex;gap:10px;margin-top:18px}
+button{padding:10px 22px;border-radius:8px;border:1px solid var(--bd);font-size:14px;cursor:pointer;background:var(--card);color:var(--tx)}
+button.p{background:var(--pr);border-color:var(--pr);color:#fff}
+.err{color:var(--no);font-size:13px;margin-top:10px;min-height:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left}
+th{background:var(--bg)}
+td.n{text-align:center}
+.Lulus{color:var(--ok);font-weight:600}.Cadangan{color:var(--wr);font-weight:600}.Tidak{color:var(--no);font-weight:600}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sum div{flex:1;min-width:160px;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.sum b{display:block;font-size:22px}
+.sum span{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pendaftaran Mahasiswa Baru</h1>
+
+<div class="card">
+<h2>Input Pendaftaran</h2>
+<div class="grid">
+ <div><label for="kode">Kode Pendaftaran</label><input type="text" id="kode" placeholder="contoh: A2-101-9" autocomplete="off"><div class="hint">Huruf tempat (A/B/V) + gelombang - no urut - bulan tes</div></div>
+ <div><label for="nama">Nama Pendaftar</label><input type="text" id="nama"></div>
+ <div><label>Jenis Kelamin</label><div class="radios"><label><input type="radio" name="jk" value="Laki-laki"> Laki-laki</label><label><input type="radio" name="jk" value="Perempuan"> Perempuan</label></div></div>
+ <div><label for="sekolah">Asal Sekolah</label><input type="text" id="sekolah"></div>
+ <div><label for="tmp">Tempat Lahir</label><input type="text" id="tmp"></div>
+ <div><label for="tgl">Tanggal Lahir</label><input type="date" id="tgl"></div>
+ <div><label for="ortu">Pekerjaan Orang Tua</label>
+  <select id="ortu"><option value="">-- Pilih --</option><option>PNS</option><option>TNI/Polri</option><option>Karyawan Swasta</option><option>Wiraswasta</option><option>Petani</option><option>Nelayan</option><option>Guru/Dosen</option><option>Buruh</option><option>Pensiunan</option><option>Lainnya</option></select></div>
+</div>
+
+<div class="sec">Nilai Tes</div>
+<div class="grid">
+ <div><label for="mat">Matematika</label><input type="number" id="mat" min="0" max="100"></div>
+ <div><label for="ing">Bahasa Inggris</label><input type="number" id="ing" min="0" max="100"></div>
+ <div><label for="umum">Pengetahuan Umum</label><input type="number" id="umum" min="0" max="100"></div>
+</div>
+
+<div class="btns"><button class="p" id="simpan">Simpan</button><button id="reset">Reset</button></div>
+<div class="err" id="err"></div>
+</div>
+
+<div class="card">
+<h2>Data Pendaftar</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Kode Pendaftaran</th><th>Nama Pendaftar</th><th>Tempat Lahir</th><th>JK</th><th>Tanggal Lahir</th><th>Pek. Ortu</th><th>Tempat Tes</th><th>Bln Tes</th><th>MAT</th><th>INGG</th><th>UMUM</th><th>N. Rata</th><th>Keterangan</th></tr></thead>
+<tbody id="tb"><tr><td colspan="13" style="text-align:center;color:var(--mut)">Belum ada data</td></tr></tbody>
+</table>
+</div>
+<div class="sum">
+ <div><b id="sT">0</b><span>Jumlah Pendaftar</span></div>
+ <div><b id="sL">0</b><span>Jumlah Peserta Lulus</span></div>
+ <div><b id="sC">0</b><span>Jumlah Cadangan</span></div>
+ <div><b id="sG">0</b><span>Jumlah Peserta Tidak Lulus</span></div>
+</div>
+</div>
+</div>
+
+<script>
+var data=[];
+var TEMPAT={A:"Gedung A",B:"Gedung B",V:"Viktor"};
+var BULAN=["","Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+var $=function(i){return document.getElementById(i)};
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tglID(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+
+// Membaca kode pendaftaran, contoh A2-101-9
+function parseKode(k){
+  var m=/^([ABV])(\d)-(\d+)-(\d{1,2})$/i.exec(k.trim());
+  if(!m)return null;
+  var bln=parseInt(m[4],10);
+  if(bln<1||bln>12)return null;
+  return {tempat:TEMPAT[m[1].toUpperCase()]+" (Gel. "+m[2]+")",bulan:BULAN[bln]};
+}
+
+// Aturan keterangan berdasarkan nilai rata-rata
+function ket(r){return r>=70?"Lulus":(r>=60?"Cadangan":"Tidak Lulus")}
+
+function render(){
+  var h="",l=0,c=0,g=0;
+  data.forEach(function(d){
+    if(d.ket==="Lulus")l++;else if(d.ket==="Cadangan")c++;else g++;
+    h+="<tr><td>"+esc(d.kode)+"</td><td>"+esc(d.nama)+"</td><td>"+esc(d.tmp)+"</td><td>"+d.jk+"</td><td>"+tglID(d.tgl)+"</td><td>"+esc(d.ortu)+"</td><td>"+d.tempat+"</td><td>"+d.bulan+"</td><td class='n'>"+d.mat+"</td><td class='n'>"+d.ing+"</td><td class='n'>"+d.umum+"</td><td class='n'>"+d.rata.toFixed(2)+"</td><td class='"+d.ket.split(" ")[0]+"'>"+d.ket+"</td></tr>";
+  });
+  $("tb").innerHTML=h||'<tr><td colspan="13" style="text-align:center;color:var(--mut)">Belum ada data</td></tr>';
+  $("sT").textContent=data.length;$("sL").textContent=l;$("sC").textContent=c;$("sG").textContent=g;
+}
+
+function resetForm(){
+  ["kode","nama","sekolah","tmp","tgl","mat","ing","umum"].forEach(function(i){$(i).value=""});
+  $("ortu").value="";
+  document.querySelectorAll("input[name=jk]").forEach(function(r){r.checked=false});
+  $("err").textContent="";
+}
+
+$("simpan").onclick=function(){
+  var kode=$("kode").value.trim(),nama=$("nama").value.trim(),sek=$("sekolah").value.trim(),tmp=$("tmp").value.trim(),tgl=$("tgl").value,ortu=$("ortu").value;
+  var jkEl=document.querySelector("input[name=jk]:checked");
+  var mat=$("mat").value,ing=$("ing").value,umum=$("umum").value;
+  var e=$("err");
+  if(!kode||!nama||!jkEl||!sek||!tmp||!tgl||!ortu||mat===""||ing===""||umum===""){e.textContent="Semua data wajib diisi.";return}
+  var info=parseKode(kode);
+  if(!info){e.textContent="Format kode salah. Contoh yang benar: A2-101-9 (tempat A/B/V, gelombang, no urut, bulan 1-12).";return}
+  if(data.some(function(d){return d.kode.toUpperCase()===kode.toUpperCase()})){e.textContent="Kode pendaftaran sudah dipakai.";return}
+  mat=Number(mat);ing=Number(ing);umum=Number(umum);
+  if([mat,ing,umum].some(function(n){return n<0||n>100})){e.textContent="Nilai harus antara 0 sampai 100.";return}
+  var rata=(mat+ing+umum)/3;
+  data.push({kode:kode.toUpperCase(),nama:nama,tmp:tmp,jk:jkEl.value,tgl:tgl,ortu:ortu,tempat:info.tempat,bulan:info.bulan,mat:mat,ing:ing,umum:umum,rata:rata,ket:ket(rata)});
+  render();resetForm();
+};
+$("reset").onclick=resetForm;
+render();
+</script>
+</body>
+</html>
