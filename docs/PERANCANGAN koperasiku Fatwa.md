@@ -861,8 +861,8 @@ Data berikut dipakai pada tampilan Milestone 2 dan 3 (bila berjalan tanpa databa
 ```
 koperasiku/
 ├── docs/
-│   ├── perancangan.md          <-- Milestone 1 (dokumen ini)
-│   └── img/                    <-- screenshot rancangan Stitch
+│   ├── perancangan.md         
+│   └── stitch_koperasiku_desktop_login_page/                    <-- folder gambar rancangan Stitch
 ├── assets/
 │   ├── css/
 │   │   └── style.css
@@ -882,6 +882,6 @@ koperasiku/
 │   └── pengaturan
 ├── database/
 │   └── koperasiku.sql
-├── layout.html                 <-- Milestone 2
-└── index                       <-- halaman utama / login
+├── layout.html                 
+└── index                       
 ```
